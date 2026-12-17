@@ -1,16 +1,10 @@
-import { db } from "@/lib/db";
+import { getSitemapData } from "@/lib/queries";
 import { SITE_URL } from "@/lib/constants";
 
 export const dynamic = "force-dynamic";
 
 export default async function sitemap() {
-  const [articles, categories, conditions, tools, pages] = await Promise.all([
-    db.article.findMany({ where: { status: "published" }, select: { slug: true, lastReviewedAt: true, publishedAt: true } }),
-    db.category.findMany({ where: { isActive: true }, select: { slug: true } }),
-    db.condition.findMany({ where: { isActive: true }, select: { slug: true } }),
-    db.calculator.findMany({ where: { isActive: true }, select: { slug: true } }),
-    db.page.findMany({ select: { slug: true, updatedAt: true } }),
-  ]);
+  const { articles, categories, conditions, tools, pages } = await getSitemapData();
   const u = (p) => `${SITE_URL}${p}`;
   return [
     { url: u("/"), changeFrequency: "daily", priority: 1 },

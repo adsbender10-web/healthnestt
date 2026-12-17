@@ -4,14 +4,13 @@ import { BookOpen, Info } from "lucide-react";
 import Calculator from "@/components/Calculator";
 import ScrollReveal from "@/components/ScrollReveal";
 import { BentoGrid, BentoTile } from "@/components/Bento";
-import { db } from "@/lib/db";
-import { getCategories } from "@/lib/queries";
+import { getCategories, getCalculatorBySlug } from "@/lib/queries";
 import { ToolIcon, TopicIcon } from "@/components/Icons";
 import { DISCLAIMER } from "@/lib/constants";
 
 export const dynamic = "force-dynamic";
 
-const getTool = (slug) => db.calculator.findFirst({ where: { slug, isActive: true } });
+const getTool = getCalculatorBySlug;
 
 // Plain explanations of what each calculator does, and which topics to read next.
 const ABOUT = {
